@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de Moedas</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="container">
+        <div id="conversion-screen">
+            <header>
+                <h1>Conversor de Moedas</h1>
+                <button class="settings-btn" id="settings-btn">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </header>
+            
+            <div class="card">
+                <div class="form-group">
+                    <label for="amount">Valor</label>
+                    <input type="number" id="amount" placeholder="Digite o valor" min="0" value="100">
+                    <div class="error" id="amount-error"></div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="from-currency">De</label>
+                        <select id="from-currency"></select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="to-currency">Para</label>
+                        <select id="to-currency"></select>
+                    </div>
+                </div>
+                
+                <button id="convert-btn">Converter</button>
+                
+                <div class="result" id="result"></div>
+            </div>
+        </div>
+        
+        <!-- Tela de configuração -->
+        <div id="settings-screen" class="settings-screen">
+            <header>
+                <h1>Configuração de Taxas</h1>
+                <button class="settings-btn" id="back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+            </header>
+            
+            <div class="card">
+                <p>Modifique as taxas de conversão entre moedas:</p>
+                
+                <div class="rates-list" id="rates-list">
+                    <!-- As taxas serão geradas dinamicamente com JavaScript -->
+                </div>
+                
+                <button id="save-rates-btn" class="secondary">Salvar Alterações</button>
+                <button id="reset-rates-btn" class="danger">Restaurar Valores Padrão</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

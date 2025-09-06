@@ -1,0 +1,203 @@
+// Variáveis
+$primary: #3498db;
+$secondary: #2ecc71;
+$danger: #e74c3c;
+$dark: #2c3e50;
+$light: #ecf0f1;
+$gray: #95a5a6;
+$shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+$border-radius: 8px;
+
+// Mixins
+@mixin flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@mixin card-style {
+    background: white;
+    border-radius: $border-radius;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: $shadow;
+}
+
+@mixin button-style($bg-color) {
+    background-color: $bg-color;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: $border-radius;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    width: 100%;
+    transition: background-color 0.3s;
+
+    &:hover {
+        background-color: darken($bg-color, 10%);
+    }
+}
+
+// Estilos base
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f5f7fa;
+    color: $dark;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+// Contêiner principal
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: $shadow;
+}
+
+// Cabeçalho
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid $gray;
+
+    h1 {
+        font-size: 1.8rem;
+        color: $dark;
+    }
+}
+
+.settings-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: $primary;
+    cursor: pointer;
+    transition: transform 0.3s;
+
+    &:hover {
+        transform: rotate(45deg);
+    }
+}
+
+// Cartões
+.card {
+    @include card-style;
+}
+
+// Formulários
+.form-group {
+    margin-bottom: 15px;
+
+    label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: 600;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid $gray;
+        border-radius: $border-radius;
+        font-size: 1rem;
+
+        &:focus {
+            outline: none;
+            border-color: $primary;
+        }
+    }
+}
+
+// Botões
+button {
+    @include button-style($primary);
+    margin-top: 10px;
+
+    &.secondary {
+        @include button-style($secondary);
+    }
+
+    &.danger {
+        @include button-style($danger);
+    }
+}
+
+// Resultado
+.result {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #e8f4fc;
+    border-radius: $border-radius;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+// Configuração
+.settings-screen {
+    display: none;
+}
+
+.rates-list {
+    margin-top: 20px;
+}
+
+.rate-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+
+    .rate-info {
+        flex: 1;
+    }
+
+    .rate-value {
+        width: 80px;
+        margin: 0 10px;
+    }
+}
+
+// Mensagens de erro
+.error {
+    color: $danger;
+    margin-top: 5px;
+    font-size: 0.9rem;
+}
+
+// Layout responsivo
+.form-row {
+    display: flex;
+    gap: 15px;
+
+    .form-group {
+        flex: 1;
+    }
+}
+
+// Media queries para responsividade
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}
